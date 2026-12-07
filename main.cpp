@@ -15,12 +15,12 @@ public:
         marka = "";
         model = "";
         stawka = 0.00;
-        dostepnosc = false;
+        dostepnosc = true;
     }
 
     Pojazd(string mr, string mo, double s) {
-        mr = "Mercedes";
-        mo = "amg a45";
+        marka= mr;
+        model = mo;
         dostepnosc = true;
         if (s < 0) {
             stawka = 0.00;
@@ -60,6 +60,44 @@ public:
         }
     }
 
+    void wypozycz() {
+        dostepnosc = false;
+    }
+
+    void zwroc() {
+        dostepnosc = true;
+    }
+
+    double kosztWynajmu(int dni) const{
+        if (dni <= 0 ) {
+            return  0.00;
+        }else {
+            return stawka * dni;
+        }
+    }
+
+
+    bool operator==(const Pojazd& inny) const {
+        return marka == inny.marka && model == inny.model && stawka == inny.stawka;
+    }
+
+    friend ostream& operator<<(ostream& out, const Pojazd& p) {
+        out << "|Marka: " << p.marka << " | Model: " << p.model << " |Stawka: " << p.stawka << " zł" << endl;
+        if (p.dostepnosc) {
+            out << "Dostępny";
+        }else {
+            out << "Niedostępny";
+        }
+        return out;
+    }
+};
+
+class Wypozyczalnia {
+private:
+    string nazwa;
+    vector<Pojazd> flota;
+
+public:
     
 
 };
