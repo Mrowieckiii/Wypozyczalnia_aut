@@ -1,5 +1,6 @@
 #include <iostream>
 #include  <string>
+#include <vector>
 
 using namespace std;
 
@@ -98,6 +99,40 @@ private:
     vector<Pojazd> flota;
 
 public:
+
+    Wypozyczalnia(string n) {
+        nazwa = n;
+    }
+
+    void dodajPojazd(const Pojazd& p) {
+        flota.push_back(p);
+    }
+
+
+    friend ostream& operator<<(ostream& out, const Wypozyczalnia& w) {
+        out<< " Wypozyczalnia: "<<  w.nazwa ;
+        for (int i = 0; i < w.flota.size(); i++) {
+            out<< w.flota[i] << endl;
+        }
+
+        return out;
+    }
     
 
 };
+
+
+int Main() {
+    Wypozyczalnia w("SzybkiRent");
+
+    Pojazd auto1("Mercedes ", "Amg 45a", 300);
+    w.dodajPojazd(auto1);
+
+    w.dodajPojazd(Pojazd("Bmw", "E46" , 150));
+
+    cout << w << endl;
+
+    return 0;
+
+
+}
